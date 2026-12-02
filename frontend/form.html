@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>기록 추가 | Ballog</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar__inner">
+      <a href="index.html" class="logo">BALLOG</a>
+    </div>
+  </header>
+
+  <main class="form-page">
+    <h1 class="form-page__title">기록 추가</h1>
+
+    <form class="form-card" id="game-form" novalidate>
+      <!-- 왼쪽: 경기 정보 -->
+      <div class="form-card__fields">
+        <div class="field">
+          <label class="field__label" for="game_date">날짜</label>
+          <input class="field__control" type="date" id="game_date" name="game_date" required />
+          <p class="field__error" data-error-for="game_date"></p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="my_team">응원팀</label>
+          <select class="field__control" id="my_team" name="my_team" required>
+            <option value="">응원팀을 선택하세요</option>
+          </select>
+          <p class="field__error" data-error-for="my_team"></p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="opponent_team">상대팀</label>
+          <select class="field__control" id="opponent_team" name="opponent_team" required>
+            <option value="">상대팀을 선택하세요</option>
+          </select>
+          <p class="field__error" data-error-for="opponent_team"></p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="stadium">구장</label>
+          <select class="field__control" id="stadium" name="stadium" required>
+            <option value="">구장을 선택하세요</option>
+          </select>
+          <p class="field__error" data-error-for="stadium"></p>
+        </div>
+
+        <div class="field field--memo">
+          <label class="field__label" for="memo">감상평 <span class="field__optional">(선택)</span></label>
+          <textarea class="field__control field__textarea" id="memo" name="memo"
+                    placeholder="오늘 경기는 어땠나요?" maxlength="500"></textarea>
+        </div>
+      </div>
+
+      <!-- 오른쪽: 점수 + 결과 + 버튼 -->
+      <div class="form-card__score">
+        <p class="field__label">점수</p>
+
+        <div class="score-inputs">
+          <div class="score-box">
+            <label class="field__label" for="my_score">응원팀</label>
+            <input class="score-box__input" type="number" id="my_score" name="my_score"
+                   min="0" step="1" inputmode="numeric" placeholder="0" required />
+          </div>
+          <span class="score-inputs__colon" aria-hidden="true">:</span>
+          <div class="score-box">
+            <label class="field__label" for="opponent_score">상대팀</label>
+            <input class="score-box__input" type="number" id="opponent_score" name="opponent_score"
+                   min="0" step="1" inputmode="numeric" placeholder="0" required />
+          </div>
+        </div>
+        <p class="field__error" data-error-for="score"></p>
+
+        <div class="result-row">
+          <span class="field__label">결과</span>
+          <span class="result-tag result-tag--none" id="result-preview">–</span>
+        </div>
+
+        <div class="form-card__spacer"></div>
+
+        <p class="form-card__error" id="form-error" role="alert" hidden></p>
+
+        <div class="form-actions">
+          <a href="index.html" class="btn btn--secondary">취소</a>
+          <button type="submit" class="btn btn--primary" id="save-btn">저장</button>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/form.js"></script>
+</body>
+</html>

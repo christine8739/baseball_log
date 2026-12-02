@@ -1,0 +1,421 @@
+/* =========================================================
+   Ballog — 공통 스타일
+   레이아웃 치수는 Figma(메인 / 메인-빈 상태 / 기록 추가) 기준
+   ========================================================= */
+
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+
+:root {
+  /* 색상 */
+  --color-bg: #f7f7f8;
+  --color-surface: #ffffff;
+  --color-border: #e4e4e7;
+  --color-border-strong: #d4d4d8;
+  --color-text: #18181b;
+  --color-text-sub: #71717a;
+  --color-text-weak: #a1a1aa;
+
+  --color-primary: #18181b;
+  --color-primary-hover: #3f3f46;
+
+  --color-win: #2563eb;
+  --color-win-bg: #eff6ff;
+  --color-lose: #dc2626;
+  --color-lose-bg: #fef2f2;
+  --color-draw: #71717a;
+  --color-draw-bg: #f4f4f5;
+  --color-error: #dc2626;
+
+  /* 크기 */
+  --page-width: 1120px;
+  --top-bar-height: 64px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+          "Malgun Gothic", sans-serif;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  min-width: 1280px;
+}
+
+a { color: inherit; text-decoration: none; }
+p, h1, h2, dl, dd, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+[hidden] { display: none !important; }
+
+/* ---------- 버튼 ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color .15s, border-color .15s, opacity .15s;
+}
+.btn--primary { background: var(--color-primary); color: #fff; }
+.btn--primary:hover { background: var(--color-primary-hover); }
+.btn--secondary {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+}
+.btn--secondary:hover { background: var(--color-draw-bg); }
+.btn:disabled { opacity: .35; cursor: not-allowed; }
+.btn:disabled:hover { background: var(--color-primary); }
+
+/* ---------- 상단 바 (64px) ---------- */
+.top-bar {
+  height: var(--top-bar-height);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+.top-bar__inner {
+  width: var(--page-width);
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+/* =========================================================
+   메인 페이지
+   ========================================================= */
+.main-layout {
+  width: var(--page-width);
+  margin: 0 auto;
+  padding: 40px 0 56px;
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+/* ---------- 요약 패널 (300px) ---------- */
+.summary {
+  flex: 0 0 300px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.summary > * + * { border-top: 1px solid var(--color-border); }
+
+.summary__label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-sub);
+}
+.summary__label--sm { font-size: 12px; }
+
+.summary__team { padding: 18px 24px; }
+.summary__team-name {
+  margin-top: 6px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.summary__rate { padding: 24px 24px 25px; }
+.summary__rate-value {
+  margin-top: 6px;
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  line-height: 1;
+}
+#win-rate {
+  font-size: 64px;
+  font-weight: 800;
+  letter-spacing: -.03em;
+}
+.summary__rate-unit {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-text-sub);
+}
+
+.summary__stats { border-top: 1px solid var(--color-border); }
+.summary__row {
+  height: 51px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.summary__row + .summary__row { border-top: 1px solid var(--color-border); }
+.summary__row dt { font-size: 14px; color: var(--color-text-sub); }
+.summary__row dd { font-size: 18px; font-weight: 700; }
+
+.summary__recent { padding: 16px 24px 20px; }
+.recent-list {
+  margin-top: 10px;
+  display: flex;
+  gap: 6px;
+}
+.recent-list li {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+.recent-list .is-empty { border: 1px dashed var(--color-border-strong); }
+.recent-list .is-win  { background: var(--color-win-bg);  color: var(--color-win); }
+.recent-list .is-lose { background: var(--color-lose-bg); color: var(--color-lose); }
+.recent-list .is-draw { background: var(--color-draw-bg); color: var(--color-draw); }
+
+/* ---------- 기록 표 (788px) ---------- */
+.records { flex: 1 1 788px; min-width: 0; }
+.records__title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.records__title span { color: var(--color-text-sub); }
+
+.table {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.table__head,
+.table__row {
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+}
+.table__head {
+  height: 44px;
+  background: #fafafa;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-sub);
+}
+.table__row {
+  height: 56px;
+  font-size: 14px;
+}
+.table__row + .table__row { border-top: 1px solid var(--color-border); }
+.table__row:hover { background: #fafafa; }
+
+.col { flex: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.col--date    { width: 120px; color: var(--color-text-sub); }
+.col--match   { width: 300px; padding-right: 16px; }
+.col--stadium { width: 160px; padding-right: 16px; color: var(--color-text-sub); }
+.col--score   { width: 100px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.col--result  { width: 60px; }
+.table__head .col { color: inherit; font-weight: inherit; }
+
+.match__vs { color: var(--color-text-weak); margin: 0 6px; }
+.match__mine { font-weight: 600; }
+
+.table__empty {
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.table__error {
+  padding: 40px 20px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--color-error);
+}
+
+/* ---------- 결과 태그 ---------- */
+.result-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 27px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.result-tag--win  { background: var(--color-win-bg);  color: var(--color-win); }
+.result-tag--lose { background: var(--color-lose-bg); color: var(--color-lose); }
+.result-tag--draw { background: var(--color-draw-bg); color: var(--color-draw); }
+.result-tag--none { color: var(--color-text-weak); }
+
+/* =========================================================
+   기록 추가 페이지
+   ========================================================= */
+.form-page {
+  width: var(--page-width);
+  margin: 0 auto;
+  padding: 40px 0 56px;
+}
+.form-page__title {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 24px;
+}
+
+.form-card {
+  display: flex;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+/* 왼쪽 입력 영역 (678px) */
+.form-card__fields {
+  flex: 0 0 678px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border-right: 1px solid var(--color-border);
+}
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-sub);
+}
+.field__optional { font-weight: 400; color: var(--color-text-weak); }
+
+.field__control {
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font: inherit;
+  font-size: 15px;
+  color: var(--color-text);
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.field__control:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(24, 24, 27, .08);
+}
+select.field__control:invalid { color: var(--color-text-weak); }
+select.field__control option { color: var(--color-text); }
+.field__textarea {
+  height: 96px;
+  padding: 12px 14px;
+  resize: none;
+  line-height: 1.5;
+}
+.field.has-error .field__control,
+.score-box.has-error .score-box__input { border-color: var(--color-error); }
+
+.field__error {
+  min-height: 0;
+  font-size: 12px;
+  color: var(--color-error);
+}
+.field__error:empty { display: none; }
+
+/* 오른쪽 점수 영역 (440px) */
+.form-card__score {
+  flex: 1 1 440px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+.score-inputs {
+  margin-top: 24px;
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+.score-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.score-box__input {
+  width: 100%;
+  height: 96px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  text-align: center;
+  font: inherit;
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--color-text);
+  outline: none;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.score-box__input::-webkit-outer-spin-button,
+.score-box__input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.score-box__input::placeholder { color: var(--color-border-strong); }
+.score-box__input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(24, 24, 27, .08);
+}
+.score-inputs__colon {
+  height: 96px;
+  display: flex;
+  align-items: center;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-text-weak);
+}
+.form-card__score > .field__error { margin-top: 8px; }
+
+.result-row {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.form-card__spacer { flex: 1; min-height: 24px; }
+
+.form-card__error {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--color-lose-bg);
+  color: var(--color-error);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+}
+.form-actions .btn { flex: 1; }
