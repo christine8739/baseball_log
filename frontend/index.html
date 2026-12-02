@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ballog | 야구 직관 기록</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar__inner">
+      <a href="index.html" class="logo">BALLOG</a>
+      <a href="form.html" class="btn btn--primary">기록 추가</a>
+    </div>
+  </header>
+
+  <main class="main-layout">
+    <!-- 왼쪽 요약 패널 -->
+    <aside class="summary" aria-label="직관 요약">
+      <section class="summary__team">
+        <p class="summary__label summary__label--sm">응원팀</p>
+        <p class="summary__team-name" id="my-team">–</p>
+      </section>
+
+      <section class="summary__rate">
+        <p class="summary__label">승률</p>
+        <p class="summary__rate-value">
+          <span id="win-rate">–</span><span class="summary__rate-unit">%</span>
+        </p>
+      </section>
+
+      <dl class="summary__stats">
+        <div class="summary__row"><dt>경기</dt><dd id="stat-total">0</dd></div>
+        <div class="summary__row"><dt>승</dt><dd id="stat-wins">0</dd></div>
+        <div class="summary__row"><dt>패</dt><dd id="stat-losses">0</dd></div>
+        <div class="summary__row"><dt>무</dt><dd id="stat-draws">0</dd></div>
+      </dl>
+
+      <section class="summary__recent">
+        <p class="summary__label">최근 5경기</p>
+        <ul class="recent-list" id="recent-list"></ul>
+      </section>
+    </aside>
+
+    <!-- 오른쪽 기록 표 -->
+    <section class="records">
+      <h2 class="records__title">직관 기록 <span id="record-count">0</span></h2>
+
+      <div class="table" role="table" aria-label="직관 기록 목록">
+        <div class="table__head" role="row">
+          <span class="col col--date" role="columnheader">날짜</span>
+          <span class="col col--match" role="columnheader">경기</span>
+          <span class="col col--stadium" role="columnheader">구장</span>
+          <span class="col col--score" role="columnheader">점수</span>
+          <span class="col col--result" role="columnheader">결과</span>
+        </div>
+
+        <div id="record-body" role="rowgroup"></div>
+
+        <!-- 빈 상태 -->
+        <div class="table__empty" id="empty-state" hidden>
+          <a href="form.html" class="btn btn--primary">첫 기록 추가</a>
+        </div>
+
+        <!-- 오류 상태 -->
+        <p class="table__error" id="error-state" hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
