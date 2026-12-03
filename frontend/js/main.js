@@ -82,7 +82,8 @@ function renderError(message) {
 
 async function init() {
   try {
-    const [stats, games] = await Promise.all([api.getStatistics(), api.getGames()]);
+    const myTeam = MyTeam.get();  // 선택한 응원팀의 기록만 불러오기
+    const [stats, games] = await Promise.all([api.getStatistics(myTeam), api.getGames(myTeam)]);
     renderStatistics(stats);
     renderGames(games);
   } catch (err) {

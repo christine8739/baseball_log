@@ -14,7 +14,10 @@ def create_game(db: Session, game_create: GameCreate) -> Game:
     return game
 
 
-def get_games(db: Session) -> list[Game]:
+def get_games(db: Session, my_team: str | None = None) -> list[Game]:
+    query = select(Game)
+    if my_team:  # 응원팀을 주면 그 팀을 응원한 기록만
+        query = query.where(Game.my_team == my_team)
     # 최신순 (같은 날짜면 나중에 등록한 것 먼저)
-    result = db.execute(select(Game).order_by(Game.game_date.desc(), Game.id.desc()))
+    result = db.execute(query.order_by(Game.game_date.desc(), Game.id.desc()))
     return result.scalars().all()

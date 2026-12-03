@@ -15,5 +15,6 @@ def create_game(game_body: game_schema.GameCreate, db: Session = Depends(get_db)
 
 
 @router.get("/games", response_model=list[game_schema.GameResponse])
-def list_games(db: Session = Depends(get_db)):
-    return game_crud.get_games(db)
+def list_games(my_team: str | None = None, db: Session = Depends(get_db)):
+    # ?my_team=LG 트윈스 처럼 주면 그 팀 기록만, 없으면 전체
+    return game_crud.get_games(db, my_team)
