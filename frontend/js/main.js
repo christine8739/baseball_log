@@ -23,7 +23,7 @@ function formatDate(isoDate) {
 
 /* ---------- 요약 패널 ---------- */
 function renderStatistics(stats) {
-  $("my-team").textContent = stats.my_team || "–";
+  $("my-team").textContent = MyTeam.get() || stats.my_team || "–";  // 선택한 내 팀 우선
   $("win-rate").textContent = stats.total > 0 ? Number(stats.win_rate).toFixed(1) : "–";
   $("stat-total").textContent = stats.total;
   $("stat-wins").textContent = stats.wins;

@@ -9,7 +9,7 @@
  *   백엔드가 완성되기 전까지는 true → 브라우저 localStorage로 동작 확인.
  *   FastAPI 백엔드를 붙이면 false로 바꾸면 끝.
  */
-const USE_MOCK = true;
+const USE_MOCK = false;
 
 // FastAPI가 frontend/를 같이 서빙하므로 같은 origin → 빈 문자열이면 됨
 const API_BASE = "";
@@ -24,7 +24,10 @@ class ApiError extends Error {
 
   static toMessage(status, detail) {
     if (Array.isArray(detail)) {
-      return detail.map((d) => d.msg || JSON.stringify(d)).join("\n");
+      // Pydantic v2는 직접 만든 에러 앞에 "Value error, "를 붙여서 떼어 냄
+      return detail
+        .map((d) => (d.msg || JSON.stringify(d)).replace(/^Value error, /, ""))
+        .join("\n");
     }
     if (typeof detail === "string") return detail;
     return `요청에 실패했습니다. (HTTP ${status})`;

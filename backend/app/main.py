@@ -15,6 +15,17 @@ app = FastAPI(title="Ballog API")
 app.include_router(games.router)
 app.include_router(statistics.router)
 
+
+
+class NoCacheStaticFiles(StaticFiles):
+    """브라우저가 예전 HTML/CSS/JS를 캐시에서 쓰지 않고 매번 최신인지 확인하게 함"""
+
+    async def get_response(self, path, scope):
+        response = await super().get_response(path, scope)
+        response.headers["Cache-Control"] = "no-cache"
+        return response
+
+
 # /api/* 이외의 요청은 frontend/ 파일로 응답 (라우터 등록 뒤에 둬야 함)
 FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
-app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
+app.mount("/", NoCacheStaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")

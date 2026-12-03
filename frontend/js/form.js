@@ -4,22 +4,10 @@
  *  - 점수 입력 시 결과(승/패/무) 미리보기
  *  - 응원팀 = 상대팀이면 저장 버튼 비활성화
  *  - 입력값 검증 후 POST /api/games
+ *  - 응원팀은 선택해 둔 내 팀(없으면 가장 최근 기록의 팀)으로 미리 선택
  */
 
-/* ---------- 상수: KBO 구단 / 구장 ---------- */
-const TEAMS = [
-  "LG 트윈스",
-  "한화 이글스",
-  "SSG 랜더스",
-  "삼성 라이온즈",
-  "NC 다이노스",
-  "KT 위즈",
-  "롯데 자이언츠",
-  "KIA 타이거즈",
-  "두산 베어스",
-  "키움 히어로즈",
-];
-
+/* ---------- 상수: 구장 (구단 TEAMS는 common.js) ---------- */
 const STADIUMS = [
   "잠실야구장",
   "고척스카이돔",
@@ -171,6 +159,26 @@ async function handleSubmit(e) {
   }
 }
 
+/* ---------- 응원팀 미리 선택 ---------- */
+// 1순위: 응원팀 선택 페이지에서 고른 팀 / 2순위: 가장 최근 기록의 응원팀
+async function presetMyTeam() {
+  const saved = MyTeam.get();
+  if (saved) {
+    el.myTeam.value = saved;
+    updateTeamState();
+    return;
+  }
+  try {
+    const stats = await api.getStatistics();
+    if (stats.my_team && !el.myTeam.value) {
+      el.myTeam.value = stats.my_team;
+      updateTeamState();
+    }
+  } catch {
+    // 불러오지 못해도 직접 고르면 되므로 무시
+  }
+}
+
 /* ---------- 이벤트 연결 ---------- */
 function init() {
   fillOptions(el.myTeam, TEAMS);
@@ -198,6 +206,7 @@ function init() {
   form.addEventListener("submit", handleSubmit);
   updateResultPreview();
   updateTeamState();
+  presetMyTeam();
 }
 
 document.addEventListener("DOMContentLoaded", init);

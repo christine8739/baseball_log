@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>응원팀 선택 | Ballog</title>
+  <link rel="stylesheet" href="css/style.css?v=2" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar__inner">
+      <a href="index.html" class="logo">BALLOG</a>
+    </div>
+  </header>
+
+  <main class="team-page">
+    <section class="team-card">
+      <p class="team-card__eyebrow" id="team-eyebrow">시작하기</p>
+      <h1 class="team-card__title">어느 팀을 응원하나요?</h1>
+
+      <form id="team-form">
+        <fieldset class="team-grid" id="team-grid">
+          <legend class="sr-only">응원팀</legend>
+          <!-- team.js가 구단 버튼을 채움 -->
+        </fieldset>
+
+        <div class="team-card__actions">
+          <a href="index.html" class="btn btn--secondary" id="team-cancel" hidden>취소</a>
+          <button type="submit" class="btn btn--primary team-card__submit" id="team-submit" disabled>
+            팀을 선택해 주세요
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/common.js?v=2"></script>
+  <script src="js/team.js?v=2"></script>
+</body>
+</html>
