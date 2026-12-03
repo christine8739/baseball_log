@@ -541,3 +541,9 @@ select.field__control option { color: var(--color-text); }
   text-underline-offset: 3px;
 }
 .summary__team-change:hover { color: var(--color-text); }
+
+/* 상단 바 오른쪽 버튼 묶음 (응원팀 변경 + 기록 추가) */
+.top-bar__actions {
+  display: flex;
+  gap: 8px;
+}
