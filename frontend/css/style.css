@@ -547,3 +547,94 @@ select.field__control option { color: var(--color-text); }
   display: flex;
   gap: 8px;
 }
+
+/* =========================================================
+   반응형 (태블릿·모바일)
+   ========================================================= */
+
+/* 화면이 데스크톱 폭보다 좁으면 가로 스크롤 없이 화면 폭에 맞춤 */
+@media (max-width: 1180px) {
+  body { min-width: 0; }
+  .top-bar__inner,
+  .main-layout,
+  .form-page { width: calc(100% - 32px); }
+}
+
+/* 태블릿 이하: 기록 표를 카드형으로 */
+@media (max-width: 900px) {
+  .main-layout { flex-direction: column; align-items: stretch; gap: 20px; padding: 24px 0 40px; }
+  .summary { flex: none; }
+  .records { flex: none; }
+
+  .table__head { display: none; }
+  .table__row {
+    height: auto;
+    padding: 14px 16px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "date    result"
+      "match   score"
+      "stadium score";
+    row-gap: 4px;
+    align-items: center;
+  }
+  .table__row .col { width: auto; padding: 0; white-space: normal; }
+  .col--date    { grid-area: date; font-size: 12px; }
+  .col--match   { grid-area: match; font-size: 15px; }
+  .col--stadium { grid-area: stadium; font-size: 13px; }
+  .col--score   { grid-area: score; justify-self: end; font-size: 18px; }
+  .col--result  { grid-area: result; justify-self: end; }
+
+  /* 기록 추가: 입력칸과 점수 영역을 위아래로 */
+  .form-card { flex-direction: column; }
+  .form-card__fields {
+    flex: none;
+    padding: 20px;
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .form-card__score { flex: none; padding: 20px; }
+  .form-card__spacer { display: none; }
+  .form-actions { margin-top: 20px; }
+}
+
+/* 모바일 */
+@media (max-width: 600px) {
+  .top-bar__inner { width: calc(100% - 24px); }
+  .logo { font-size: 16px; }
+  .top-bar__actions { gap: 6px; }
+  .top-bar .btn { height: 36px; padding: 0 12px; font-size: 13px; }
+
+  .main-layout,
+  .form-page { width: calc(100% - 24px); }
+
+  /* 요약 패널: 숫자 크기 줄이고 승·패·무 등을 2열로 */
+  .summary__team { padding: 16px 20px; }
+  .summary__rate { padding: 18px 20px; }
+  #win-rate { font-size: 48px; }
+  .summary__stats { display: grid; grid-template-columns: 1fr 1fr; }
+  .summary__row { height: 48px; padding: 0 20px; }
+  .summary__row + .summary__row { border-top: 0; }
+  .summary__row:nth-child(n + 3) { border-top: 1px solid var(--color-border); }
+  .summary__row:nth-child(even) { border-left: 1px solid var(--color-border); }
+  .summary__recent { padding: 14px 20px 18px; }
+
+  /* 기록 추가 */
+  .form-page { padding: 24px 0 40px; }
+  .form-page__title { font-size: 20px; margin-bottom: 16px; }
+  .score-inputs { margin-top: 12px; gap: 10px; }
+  .score-box__input { height: 72px; font-size: 36px; }
+  .score-inputs__colon { height: 72px; font-size: 24px; }
+  .form-actions .btn { height: 48px; }
+
+  /* 응원팀 선택 */
+  .team-page { padding: 24px 12px; }
+  .team-card { width: 100%; padding: 28px 20px; }
+  .team-card__title { font-size: 22px; }
+  .team-grid { margin-top: 20px; gap: 8px; }
+  .team-option__box { height: 50px; padding: 0 12px; gap: 10px; }
+  .team-option__name { font-size: 14px; }
+  .team-card__actions { margin-top: 24px; }
+  .team-card__actions .btn--secondary { flex: 0 0 88px; }
+}
