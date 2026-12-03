@@ -48,7 +48,7 @@ function init() {
     const team = selectedTeam();
     if (!team) return;
     MyTeam.set(team);
-    window.location.href = "index.html";
+    window.location.href = "/";
   });
 
   updateButton();

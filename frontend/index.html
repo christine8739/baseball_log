@@ -3,18 +3,18 @@
 <head>
   <script>
     // 응원팀을 아직 고르지 않았으면 선택 페이지로 먼저 이동 (화면 깜빡임 방지로 head에서 실행)
-    try { if (!localStorage.getItem("ballog_my_team")) location.replace("team.html"); } catch (e) {}
+    try { if (!localStorage.getItem("ballog_my_team")) location.replace("/team"); } catch (e) {}
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ballog | 야구 직관 기록</title>
-  <link rel="stylesheet" href="css/style.css?v=2" />
+  <link rel="stylesheet" href="/css/style.css?v=3" />
 </head>
 <body>
   <header class="top-bar">
     <div class="top-bar__inner">
-      <a href="index.html" class="logo">BALLOG</a>
-      <a href="form.html" class="btn btn--primary">기록 추가</a>
+      <a href="/" class="logo">BALLOG</a>
+      <a href="/new" class="btn btn--primary">기록 추가</a>
     </div>
   </header>
 
@@ -24,7 +24,7 @@
       <section class="summary__team">
         <div class="summary__team-head">
           <p class="summary__label summary__label--sm">응원팀</p>
-          <a href="team.html" class="summary__team-change">변경</a>
+          <a href="/team" class="summary__team-change">변경</a>
         </div>
         <p class="summary__team-name" id="my-team">–</p>
       </section>
@@ -66,7 +66,7 @@
 
         <!-- 빈 상태 -->
         <div class="table__empty" id="empty-state" hidden>
-          <a href="form.html" class="btn btn--primary">첫 기록 추가</a>
+          <a href="/new" class="btn btn--primary">첫 기록 추가</a>
         </div>
 
         <!-- 오류 상태 -->
@@ -75,8 +75,8 @@
     </section>
   </main>
 
-  <script src="js/common.js?v=2"></script>
-  <script src="js/api.js?v=2"></script>
-  <script src="js/main.js?v=2"></script>
+  <script src="/js/common.js?v=3"></script>
+  <script src="/js/api.js?v=3"></script>
+  <script src="/js/main.js?v=3"></script>
 </body>
 </html>
