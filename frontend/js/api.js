@@ -50,17 +50,22 @@ async function request(path, options = {}) {
   return data;
 }
 
+/** 응원팀이 있으면 ?my_team=... 붙이기 (한글·공백은 인코딩) */
+function teamQuery(myTeam) {
+  return myTeam ? `?my_team=${encodeURIComponent(myTeam)}` : "";
+}
+
 /* ---------------- 실제 API ---------------- */
 const realApi = {
   /** @returns {Promise<GameResponse[]>} */
-  getGames: () => request("/api/games"),
+  getGames: (myTeam) => request("/api/games" + teamQuery(myTeam)),
 
   /** @param {GameCreate} game  @returns {Promise<GameResponse>} */
   createGame: (game) =>
     request("/api/games", { method: "POST", body: JSON.stringify(game) }),
 
   /** @returns {Promise<StatisticsResponse>} */
-  getStatistics: () => request("/api/statistics"),
+  getStatistics: (myTeam) => request("/api/statistics" + teamQuery(myTeam)),
 };
 
 /* ---------------- Mock API (localStorage) ----------------
