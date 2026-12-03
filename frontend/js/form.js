@@ -149,7 +149,7 @@ async function handleSubmit(e) {
 
   try {
     await api.createGame(payload);
-    window.location.href = "index.html";
+    window.location.href = "/";
   } catch (err) {
     el.formError.textContent = err.message || "저장에 실패했습니다.";
     el.formError.hidden = false;

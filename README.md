@@ -2,8 +2,8 @@
 
 직접 관람한 KBO 경기를 기록하고 **내 직관 승률**을 확인하는 웹 서비스예요.
 
-- 배포 주소: (배포 후 추가)
-- API 문서 (Swagger): `배포 주소/docs`
+- 배포 주소: https://baseballlog-production.up.railway.app
+- API 문서 (Swagger): https://baseballlog-production.up.railway.app/docs
 
 ## 주요 기능
 
