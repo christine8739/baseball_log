@@ -1,7 +1,7 @@
-fastapi
-uvicorn
-sqlalchemy
-pymysql
-pytest
-httpx
-cryptography
+fastapi==0.165.0
+uvicorn==0.55.0
+sqlalchemy==2.1.9
+pymysql==1.2.4
+pytest==9.2.0
+httpx==0.29.0
+cryptography==51.0.0
