@@ -15,3 +15,5 @@ Thumbs.db
 
 # 테스트용 SQLite
 backend/test_import.db
+
+docs/
