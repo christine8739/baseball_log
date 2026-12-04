@@ -2,7 +2,8 @@
  * api.js — 백엔드 API 호출 함수 모음
  *
  *   POST /api/games       기록 등록
- *   GET  /api/games       기록 목록 조회 (최신순)
+ *   GET  /api/games       기록 목록 조회 (최신순, memo 제외)
+ *   GET  /api/games/{id}  기록 상세 조회 (memo 포함)
  *   GET  /api/statistics  응원팀, 승·패·무, 승률, 최근 5경기
  *
  * ⚠️ USE_MOCK
@@ -57,8 +58,11 @@ function teamQuery(myTeam) {
 
 /* ---------------- 실제 API ---------------- */
 const realApi = {
-  /** @returns {Promise<GameResponse[]>} */
+  /** @returns {Promise<GameSummary[]>} */
   getGames: (myTeam) => request("/api/games" + teamQuery(myTeam)),
+
+  /** @param {number} id  @returns {Promise<GameResponse>} */
+  getGame: (id) => request(`/api/games/${encodeURIComponent(id)}`),
 
   /** @param {GameCreate} game  @returns {Promise<GameResponse>} */
   createGame: (game) =>
@@ -98,7 +102,13 @@ function mockSortedGames() {
 
 const mockApi = {
   async getGames() {
-    return mockSortedGames();
+    return mockSortedGames().map(({ memo, ...summary }) => summary);  // 목록엔 memo 없음
+  },
+
+  async getGame(id) {
+    const game = mockSortedGames().find((g) => g.id === Number(id));
+    if (!game) throw new ApiError(404, "기록을 찾을 수 없습니다.");
+    return game;
   },
 
   async createGame(game) {
@@ -157,7 +167,8 @@ const api = USE_MOCK ? mockApi : realApi;
  * @property {number} opponent_score 0 이상 정수
  * @property {string|null} [memo]
  *
- * @typedef {GameCreate & {id:number, result:"WIN"|"LOSE"|"DRAW", created_at:string}} GameResponse
+ * @typedef {Omit<GameCreate, "memo"> & {id:number, result:"WIN"|"LOSE"|"DRAW", created_at:string}} GameSummary  목록용
+ * @typedef {GameSummary & {memo:string|null}} GameResponse  상세용
  *
  * @typedef {Object} StatisticsResponse
  * @property {string|null} my_team

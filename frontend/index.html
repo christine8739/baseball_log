@@ -8,7 +8,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ballog | 야구 직관 기록</title>
-  <link rel="stylesheet" href="/css/style.css?v=6" />
+  <link rel="stylesheet" href="/css/style.css?v=7" />
 </head>
 <body>
   <header class="top-bar">
@@ -78,8 +78,33 @@
     </section>
   </main>
 
-  <script src="/js/common.js?v=6"></script>
-  <script src="/js/api.js?v=6"></script>
-  <script src="/js/main.js?v=6"></script>
+  <!-- 경기 상세 모달 (기록을 누르면 열림) -->
+  <dialog class="game-dialog" id="game-dialog" aria-labelledby="dialog-match">
+    <div class="game-dialog__band" id="dialog-band"></div>
+    <button type="button" class="game-dialog__close" id="dialog-close" aria-label="닫기">×</button>
+
+    <div class="game-dialog__body">
+      <p class="game-dialog__status" id="dialog-status" hidden></p>
+
+      <div id="dialog-content" hidden>
+        <p class="game-dialog__meta" id="dialog-meta"></p>
+        <h2 class="game-dialog__match" id="dialog-match"></h2>
+
+        <div class="game-dialog__score">
+          <span id="dialog-score"></span>
+          <span class="result-tag" id="dialog-result"></span>
+        </div>
+
+        <section class="game-dialog__memo">
+          <p class="summary__label">메모</p>
+          <p class="game-dialog__memo-text" id="dialog-memo"></p>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="/js/common.js?v=7"></script>
+  <script src="/js/api.js?v=7"></script>
+  <script src="/js/main.js?v=7"></script>
 </body>
 </html>
