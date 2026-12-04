@@ -39,3 +39,30 @@ def test_create_game_invalid(client, game_body, change, missing):
     response = client.post("/api/games", json=body)
 
     assert response.status_code == 422
+
+
+def test_list_games_without_memo(client, game_body):
+    client.post("/api/games", json=game_body)
+
+    response = client.get("/api/games")
+
+    assert response.status_code == 200
+    assert "memo" not in response.json()[0]  # 목록에는 메모 없음
+
+
+def test_get_game_detail(client, game_body):
+    created = client.post("/api/games", json=game_body).json()
+
+    response = client.get(f"/api/games/{created['id']}")
+
+    assert response.status_code == 200
+    data = response.json()
+    assert data["memo"] == "테스트 기록"
+    assert data["result"] == "WIN"
+
+
+def test_get_game_not_found(client):
+    response = client.get("/api/games/999")
+
+    assert response.status_code == 404
+    assert response.json()["detail"] == "기록을 찾을 수 없습니다."

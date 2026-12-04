@@ -15,8 +15,10 @@
   --color-text-sub: #71717a;
   --color-text-weak: #a1a1aa;
 
+  /* 포인트 색: 응원팀을 고르면 common.js가 팀 대표색으로 덮어씀 */
   --color-primary: #18181b;
-  --color-primary-hover: #3f3f46;
+  --color-on-primary: #ffffff;
+  --color-primary-hover: color-mix(in srgb, var(--color-primary) 82%, #000);
 
   --color-win: #2563eb;
   --color-win-bg: #eff6ff;
@@ -72,7 +74,7 @@ ul { list-style: none; }
   white-space: nowrap;
   transition: background-color .15s, border-color .15s, opacity .15s;
 }
-.btn--primary { background: var(--color-primary); color: #fff; }
+.btn--primary { background: var(--color-primary); color: var(--color-on-primary); }
 .btn--primary:hover { background: var(--color-primary-hover); }
 .btn--secondary {
   background: var(--color-surface);
@@ -86,6 +88,7 @@ ul { list-style: none; }
 /* ---------- 상단 바 (64px) ---------- */
 .top-bar {
   height: var(--top-bar-height);
+  border-top: 3px solid var(--color-primary);  /* 응원팀 색 띠 */
   background: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
 }
@@ -506,12 +509,15 @@ select.field__control option { color: var(--color-text); }
 .team-option input:focus-visible + .team-option__box {
   box-shadow: 0 0 0 3px rgba(24, 24, 27, .15);
 }
+.team-option:hover .team-option__box { border-color: var(--opt-color); }
 .team-option input:checked + .team-option__box {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-  color: #fff;
+  background: var(--opt-color);
+  border-color: var(--opt-color);
+  color: var(--opt-on);
 }
-.team-option input:checked + .team-option__box .team-option__no { color: rgba(255, 255, 255, .6); }
+.team-option input:checked + .team-option__box .team-option__no { color: inherit; opacity: .6; }
+.team-option .team-dot { --dot: var(--opt-color); }
+.team-option input:checked + .team-option__box .team-dot { box-shadow: 0 0 0 2px var(--opt-on); }
 
 .team-card__actions {
   margin-top: 32px;
@@ -547,6 +553,96 @@ select.field__control option { color: var(--color-text); }
   display: flex;
   gap: 8px;
 }
+
+/* ---------- 팀 색 점 ---------- */
+.team-dot {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--dot, var(--color-border-strong));
+  vertical-align: 1px;
+}
+.summary__team-name .team-dot { width: 12px; height: 12px; margin-right: 8px; vertical-align: 2px; }
+
+/* 기록 행: 눌러서 상세 보기 */
+.table__row--link { cursor: pointer; }
+.table__row--link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+/* =========================================================
+   경기 상세 모달
+   ========================================================= */
+.game-dialog {
+  width: min(480px, calc(100% - 32px));
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, .18);
+  overflow: hidden;
+}
+.game-dialog::backdrop { background: rgba(24, 24, 27, .45); }
+
+.game-dialog__band { height: 8px; background: var(--color-primary); }
+.game-dialog__close {
+  position: absolute;
+  top: 18px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--color-text-sub);
+  cursor: pointer;
+}
+.game-dialog__close:hover { background: var(--color-draw-bg); color: var(--color-text); }
+
+.game-dialog__body { padding: 24px 28px 28px; }
+.game-dialog__status { padding: 32px 0; text-align: center; font-size: 14px; color: var(--color-text-sub); }
+.game-dialog__status.is-error { color: var(--color-error); }
+
+.game-dialog__meta { font-size: 13px; color: var(--color-text-sub); padding-right: 40px; }
+.game-dialog__match {
+  margin: 6px 0 0;
+  padding-right: 40px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+.game-dialog__score {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 36px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.game-dialog__memo {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+}
+.game-dialog__memo-text {
+  margin-top: 8px;
+  max-height: 40vh;
+  overflow-y: auto;
+  font-size: 15px;
+  line-height: 1.6;
+  white-space: pre-wrap;      /* 줄바꿈 유지 */
+  overflow-wrap: anywhere;    /* 긴 단어·URL 줄바꿈 */
+}
+.game-dialog__memo-text.is-empty { color: var(--color-text-weak); }
 
 /* =========================================================
    반응형 (태블릿·모바일)

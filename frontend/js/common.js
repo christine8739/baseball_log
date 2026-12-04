@@ -36,3 +36,39 @@ const MyTeam = {
     }
   },
 };
+
+/* ---------- 구단 대표색 (로고 대신 색으로 팀 표시) ----------
+ * primary: 대표색 / on: 대표색 위에 올리는 글자색 (대비 확보용)
+ * 값은 참고용 — 정확한 색은 각 구단 브랜드 가이드로 확인 후 바꿔도 됨
+ */
+const TEAM_COLORS = {
+  "LG 트윈스":     { primary: "#C30452", on: "#ffffff" },
+  "한화 이글스":   { primary: "#FF6600", on: "#18181b" },  // 밝은 주황 → 검은 글자
+  "SSG 랜더스":    { primary: "#CE0E2D", on: "#ffffff" },
+  "삼성 라이온즈": { primary: "#074CA1", on: "#ffffff" },
+  "NC 다이노스":   { primary: "#315288", on: "#ffffff" },
+  "KT 위즈":       { primary: "#000000", on: "#ffffff" },
+  "롯데 자이언츠": { primary: "#041E42", on: "#ffffff" },
+  "KIA 타이거즈":  { primary: "#EA0029", on: "#ffffff" },
+  "두산 베어스":   { primary: "#131230", on: "#ffffff" },
+  "키움 히어로즈": { primary: "#570514", on: "#ffffff" },
+};
+
+function teamColor(team) {
+  return TEAM_COLORS[team] || { primary: "#18181b", on: "#ffffff" };
+}
+
+/** 내 응원팀 색을 페이지 전체 포인트 색(--color-primary)으로 적용 */
+function applyTeamTheme(team) {
+  const root = document.documentElement.style;
+  if (!TEAM_COLORS[team]) {
+    root.removeProperty("--color-primary");
+    root.removeProperty("--color-on-primary");
+    return;
+  }
+  const { primary, on } = teamColor(team);
+  root.setProperty("--color-primary", primary);
+  root.setProperty("--color-on-primary", on);
+}
+
+applyTeamTheme(MyTeam.get());

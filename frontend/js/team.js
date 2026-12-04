@@ -11,10 +11,11 @@ const current = MyTeam.get();
 function renderTeams() {
   grid.innerHTML += TEAMS.map(
     (team, i) => `
-      <label class="team-option">
+      <label class="team-option" style="--opt-color: ${teamColor(team).primary}; --opt-on: ${teamColor(team).on}">
         <input type="radio" name="team" value="${team}" ${team === current ? "checked" : ""} />
         <span class="team-option__box">
           <span class="team-option__no">${String(i + 1).padStart(2, "0")}</span>
+          <span class="team-dot" aria-hidden="true"></span>
           <span class="team-option__name">${team}</span>
         </span>
       </label>`
@@ -42,7 +43,11 @@ function init() {
     document.getElementById("team-cancel").hidden = false;
   }
 
-  grid.addEventListener("change", updateButton);
+  // 고르는 팀 색으로 버튼 등이 바로 바뀌어 미리보기
+  grid.addEventListener("change", () => {
+    applyTeamTheme(selectedTeam());
+    updateButton();
+  });
   document.getElementById("team-form").addEventListener("submit", (e) => {
     e.preventDefault();
     const team = selectedTeam();

@@ -1,4 +1,4 @@
-# games 테이블 DB 조작 (생성, 목록 조회)
+# games 테이블 DB 조작 (생성, 목록 조회, 상세 조회)
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -21,3 +21,7 @@ def get_games(db: Session, my_team: str | None = None) -> list[Game]:
     # 최신순 (같은 날짜면 나중에 등록한 것 먼저)
     result = db.execute(query.order_by(Game.game_date.desc(), Game.id.desc()))
     return result.scalars().all()
+
+
+def get_game(db: Session, game_id: int) -> Game | None:
+    return db.get(Game, game_id)  # 없으면 None
