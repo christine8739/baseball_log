@@ -516,8 +516,6 @@ select.field__control option { color: var(--color-text); }
   color: var(--opt-on);
 }
 .team-option input:checked + .team-option__box .team-option__no { color: inherit; opacity: .6; }
-.team-option .team-dot { --dot: var(--opt-color); }
-.team-option input:checked + .team-option__box .team-dot { box-shadow: 0 0 0 2px var(--opt-on); }
 
 .team-card__actions {
   margin-top: 32px;
@@ -553,19 +551,6 @@ select.field__control option { color: var(--color-text); }
   display: flex;
   gap: 8px;
 }
-
-/* ---------- 팀 색 점 ---------- */
-.team-dot {
-  display: inline-block;
-  flex: none;
-  width: 10px;
-  height: 10px;
-  margin-right: 6px;
-  border-radius: 50%;
-  background: var(--dot, var(--color-border-strong));
-  vertical-align: 1px;
-}
-.summary__team-name .team-dot { width: 12px; height: 12px; margin-right: 8px; vertical-align: 2px; }
 
 /* 기록 행: 눌러서 상세 보기 */
 .table__row--link { cursor: pointer; }

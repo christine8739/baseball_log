@@ -1,6 +1,7 @@
 /**
  * form.js — 기록 추가 페이지
  *  - 구단·구장 select 옵션 채우기 (DB 없이 프론트 상수로 관리)
+ *  - 구장은 응원팀·상대팀의 홈구장만 보여줌 (팀을 안 고르면 전체)
  *  - 점수 입력 시 결과(승/패/무) 미리보기
  *  - 응원팀 = 상대팀이면 저장 버튼 비활성화
  *  - 입력값 검증 후 POST /api/games
@@ -22,6 +23,20 @@ const STADIUMS = [
   "울산문수야구장",
   "청주야구장",
 ];
+
+/* 구단별 홈구장 (제2구장 포함) */
+const HOME_STADIUMS = {
+  "LG 트윈스":     ["잠실야구장"],
+  "두산 베어스":   ["잠실야구장"],
+  "키움 히어로즈": ["고척스카이돔"],
+  "SSG 랜더스":    ["인천SSG랜더스필드"],
+  "KT 위즈":       ["수원KT위즈파크"],
+  "한화 이글스":   ["대전한화생명볼파크", "청주야구장"],
+  "삼성 라이온즈": ["대구삼성라이온즈파크", "포항야구장"],
+  "KIA 타이거즈":  ["광주기아챔피언스필드"],
+  "NC 다이노스":   ["창원NC파크"],
+  "롯데 자이언츠": ["사직야구장", "울산문수야구장"],
+};
 
 const RESULT_LABEL = { WIN: "승", LOSE: "패", DRAW: "무" };
 const RESULT_CLASS = { WIN: "win", LOSE: "lose", DRAW: "draw" };
@@ -100,6 +115,23 @@ function updateResultPreview() {
   el.result.textContent = RESULT_LABEL[r];
 }
 
+/** 고른 두 팀의 홈구장만 구장 목록에 남김 (같은 구장은 한 번만) */
+function updateStadiumOptions() {
+  const picked = [el.myTeam.value, el.oppTeam.value].filter(Boolean);
+  const list = picked.length
+    ? STADIUMS.filter((s) => picked.some((t) => (HOME_STADIUMS[t] || []).includes(s)))
+    : STADIUMS;
+
+  const prev = el.stadium.value;
+  el.stadium.length = 1;  // "구장을 선택하세요"만 남기고 비움
+  fillOptions(el.stadium, list);
+
+  if (list.includes(prev)) el.stadium.value = prev;                 // 고른 구장이 남아 있으면 유지
+  else if (picked.length === 2 && list.length === 1) el.stadium.value = list[0];  // 하나뿐이면 자동 선택 (예: LG vs 두산 → 잠실)
+  else el.stadium.value = "";
+  if (el.stadium.value) setFieldError("stadium", "");
+}
+
 function isSameTeam() {
   return el.myTeam.value !== "" && el.myTeam.value === el.oppTeam.value;
 }
@@ -166,6 +198,7 @@ async function presetMyTeam() {
   if (saved) {
     el.myTeam.value = saved;
     updateTeamState();
+    updateStadiumOptions();
     return;
   }
   try {
@@ -173,6 +206,7 @@ async function presetMyTeam() {
     if (stats.my_team && !el.myTeam.value) {
       el.myTeam.value = stats.my_team;
       updateTeamState();
+      updateStadiumOptions();
     }
   } catch {
     // 불러오지 못해도 직접 고르면 되므로 무시
@@ -183,12 +217,12 @@ async function presetMyTeam() {
 function init() {
   fillOptions(el.myTeam, TEAMS);
   fillOptions(el.oppTeam, TEAMS);
-  fillOptions(el.stadium, STADIUMS);
+  updateStadiumOptions();
   el.date.value = todayString();
   el.date.max = todayString();
 
-  el.myTeam.addEventListener("change", () => { setFieldError("my_team", ""); updateTeamState(); });
-  el.oppTeam.addEventListener("change", updateTeamState);
+  el.myTeam.addEventListener("change", () => { setFieldError("my_team", ""); updateTeamState(); updateStadiumOptions(); });
+  el.oppTeam.addEventListener("change", () => { updateTeamState(); updateStadiumOptions(); });
   el.date.addEventListener("change", () => setFieldError("game_date", ""));
   el.stadium.addEventListener("change", () => setFieldError("stadium", ""));
 
