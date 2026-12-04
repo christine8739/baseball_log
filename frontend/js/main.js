@@ -24,9 +24,7 @@ function formatDate(isoDate) {
 /* ---------- 요약 패널 ---------- */
 function renderStatistics(stats) {
   const team = MyTeam.get() || stats.my_team;  // 선택한 내 팀 우선
-  $("my-team").innerHTML = team
-    ? `<span class="team-dot" style="--dot: ${teamColor(team).primary}"></span>${escapeHtml(team)}`
-    : "–";
+  $("my-team").textContent = team || "–";
   $("win-rate").textContent = stats.total > 0 ? Number(stats.win_rate).toFixed(1) : "–";
   $("stat-total").textContent = stats.total;
   $("stat-wins").textContent = stats.wins;
@@ -64,7 +62,7 @@ function renderGames(games) {
              aria-label="${escapeHtml(g.my_team)} 대 ${escapeHtml(g.opponent_team)} 상세 보기">
           <span class="col col--date" role="cell">${formatDate(g.game_date)}</span>
           <span class="col col--match" role="cell">
-            <span class="team-dot" style="--dot: ${teamColor(g.my_team).primary}"></span><span class="match__mine">${escapeHtml(g.my_team)}</span><span class="match__vs">vs</span><span class="team-dot" style="--dot: ${teamColor(g.opponent_team).primary}"></span>${escapeHtml(g.opponent_team)}
+            <span class="match__mine">${escapeHtml(g.my_team)}</span><span class="match__vs">vs</span>${escapeHtml(g.opponent_team)}
           </span>
           <span class="col col--stadium" role="cell">${escapeHtml(g.stadium)}</span>
           <span class="col col--score" role="cell">${g.my_score} : ${g.opponent_score}</span>

@@ -15,7 +15,6 @@ function renderTeams() {
         <input type="radio" name="team" value="${team}" ${team === current ? "checked" : ""} />
         <span class="team-option__box">
           <span class="team-option__no">${String(i + 1).padStart(2, "0")}</span>
-          <span class="team-dot" aria-hidden="true"></span>
           <span class="team-option__name">${team}</span>
         </span>
       </label>`
